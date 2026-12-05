@@ -5,7 +5,10 @@
   "scripts": {
     "build": "forge build --root contracts && pnpm -r build",
     "test": "forge test --root contracts && pnpm -r test",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "anvil": "anvil --silent",
+    "deploy:local": "bash scripts/forge-script.sh Deploy local http://127.0.0.1:8545",
+    "seed:local": "bash scripts/forge-script.sh Seed local http://127.0.0.1:8545"
   },
   "devDependencies": {
     "typescript": "^5.6.0",
