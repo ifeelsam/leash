@@ -8,7 +8,9 @@
     "typecheck": "pnpm -r typecheck",
     "anvil": "anvil --silent",
     "deploy:local": "bash scripts/forge-script.sh Deploy local http://127.0.0.1:8545",
-    "seed:local": "bash scripts/forge-script.sh Seed local http://127.0.0.1:8545"
+    "seed:local": "bash scripts/forge-script.sh Seed local http://127.0.0.1:8545",
+    "deploy:hedera": "bash scripts/forge-script.sh Deploy hedera-testnet https://testnet.hashio.io/api --legacy --slow",
+    "seed:hedera": "bash scripts/forge-script.sh Seed hedera-testnet https://testnet.hashio.io/api --legacy --slow"
   },
   "devDependencies": {
     "typescript": "^5.6.0",
