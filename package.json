@@ -1,0 +1,14 @@
+{
+  "name": "leash",
+  "private": true,
+  "packageManager": "pnpm@10.33.2",
+  "scripts": {
+    "build": "forge build --root contracts && pnpm -r build",
+    "test": "forge test --root contracts && pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
