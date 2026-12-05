@@ -106,3 +106,12 @@ node v24.10.0, pnpm 10.33.2, git 2.50.1. **forge / anvil missing** (need Foundry
 4. SaucerSwap testnet liquidity unknown, HTS association needed. MiniAMM is baseline.
 5. ENS EAC role API unclear; draft ENSIPs.
 6. Price source unverified.
+
+## Tachi funding + deploy flow (verified against SDK packages 2026-12-06)
+
+- Packages are on **public npm**: `@tachibtc/tachi-sdk-ts@0.3.0`, `@tachibtc/taurus-vault-core@0.4.1`, `@tachibtc/taurus-wallet-aggregator@0.4.5`. No GitHub token needed.
+- Signet network string: `"signet"` (`getNetwork("signet")`). Wallet derivation is **mnemonic only** (`Keystore.fromMnemonic(m, "", net, "p2wpkh", account)`), so Tachi keys are derived from `TACHI_MNEMONIC` (account 0 = deployer, 1 = agent), not from the Hedera raw keys.
+- L1 signet sats at a normal address are NOT gas. Flow: `createVault` -> `depositToVault` (L1 tx) -> DEPOSIT TachiTx (`buildTachiTxDeposit`, `signTachiTx`, `broadcastTachiTx` to `/tachi_txBroadcastSync`) -> `waitForVtxoCommit`. Then the VTXO id is an `inputs` entry for `buildDeployTx` / `buildCallTx`.
+- Tx limits from SDK constants: `MAX_GAS_PER_EVM_CALL = 1,000,000`, `MAX_EVM_INIT_CODE_SIZE = 49152`, `MIN_GAS_PRICE = 1` millisat/gas, `GAS_PRICE_UNIT = 1000`. Fee API `getFeeEstimate()` reports `min_gas_price: 1`.
+- The 1000 sats sent to the raw-key p2wpkh addresses (tb1qlmhs..., tb1qym8p...) are stranded unless swept with the raw keys. Ignore them.
+- **Contract size problem:** 1M gas/tx at 200 gas/byte means runtime <= ~4.3KB. Current LeashVault runtime is 10.4KB (9.0KB with via_ir, runs=1). Not deployable on Tachi as-is. See docs/blockers.md.
