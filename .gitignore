@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+.next/
+dist/
+*.tsbuildinfo
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+deployments/local*.json
+graphify-out/
