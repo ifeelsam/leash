@@ -9,7 +9,7 @@ export const Decision = z.object({
   amountIn: z.string().regex(/^\d{1,18}(\.\d{1,8})?$/),
   confidence: z.number().min(0).max(1),
   reasoning: z.string().min(1).max(240),
-  inputsUsed: z.record(z.string(), z.union([z.number(), z.string()])),
+  inputsUsed: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])),
 });
 export type Decision = z.infer<typeof Decision>;
 

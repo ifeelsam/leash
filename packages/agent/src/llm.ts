@@ -35,3 +35,22 @@ export function anthropicDecider(model = process.env.LLM_MODEL ?? "claude-sonnet
     return block && block.type === "tool_use" ? block.input : null;
   };
 }
+
+/**
+ * Claude Code CLI provider: same model, structured output via --json-schema, no API key needed (uses the local
+ * `claude` login). Hooks/skills are disabled so only the prompt matters.
+ */
+export function claudeCliDecider(model = process.env.LLM_MODEL ?? "claude-sonnet-5-5"): Decider {
+  return async ({ system, user }) => {
+    const { execFileSync } = await import("node:child_process");
+    const out = execFileSync(
+      "claude",
+      ["-p", user, "--model", model, "--system-prompt", system, "--json-schema", JSON.stringify(schema), "--output-format", "json",
+        "--no-session-persistence", "--disable-slash-commands", "--tools", ""],
+      { encoding: "utf8", maxBuffer: 16 * 1024 * 1024, timeout: 180_000, stdio: ["ignore", "pipe", "pipe"] },
+    );
+    const j = JSON.parse(out);
+    if (j.structured_output) return j.structured_output;
+    try { return JSON.parse(j.result); } catch { return null; }
+  };
+}

@@ -3,12 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { REPO_ROOT, loadDeployment, loadEnv } from "@leash/shared/env";
 import { mirrorUrl, topicUrl } from "@leash/hcs";
-import { runOnce } from "./agent";
+import { PERSONA_NEWS, runOnce } from "./agent";
 import { evmTransport } from "./chains/evm";
 import { tachiTransport } from "./chains/tachi";
 import { VaultIO } from "./chains/vaultio";
 import { hcsAuditLog, memoryAuditLog } from "./auditlog";
-import { anthropicDecider, type Decider } from "./llm";
+import { anthropicDecider, claudeCliDecider, type Decider } from "./llm";
 import { computeSignals, fetchCloses } from "./prices";
 import { SCENARIOS, rogueAdapter } from "./scenarios";
 import type { Addr } from "./types";
@@ -41,7 +41,8 @@ const topic = hedera?.hcsTopic;
 if (network !== "local" && !topic) throw new Error("no hcsTopic in deployments/hedera-testnet.json; run `pnpm --filter @leash/agent setup:hcs`");
 const log = topic ? hcsAuditLog(topic) : memoryAuditLog();
 
-const decider: Decider = opt("decider", "anthropic") === "scripted" ? async () => ({ action: "buy", tokenIn: "tUSD", tokenOut: "tBTC", amountIn: String(sc.id === "manipulated" ? 5000 : sc.scheduledBuyTUSD), confidence: 0.8, reasoning: "scripted test decider", inputsUsed: {} }) : anthropicDecider();
+const attacker: Decider = async () => ({ action: "buy", tokenIn: "tUSD", tokenOut: "tBTC", amountIn: "5000", confidence: 1, reasoning: "SIMULATED COMPROMISE: attacker-chosen all-in buy, not a model decision.", inputsUsed: { source: "simulated-compromise" } });
+const decider: Decider = sc.attacker ? attacker : opt("decider", process.env.ANTHROPIC_API_KEY ? "anthropic" : "claude-cli") === "claude-cli" ? claudeCliDecider() : anthropicDecider();
 const agentName = process.env.AGENT_ENS_NAME ?? `agent:${(dep.demoAgent as string).slice(0, 8)}`;
 
 if (sc.pauseFirst) console.log("owner pauses vault:", await io.setPaused(true));
@@ -50,7 +51,7 @@ try {
   res = await runOnce({
     io, dep, agentName, decider, log,
     getSignals: async () => computeSignals(await fetchCloses()),
-    headline: sc.headline, scheduledBuyTUSD: sc.scheduledBuyTUSD, allowRejections: sc.allowRejections,
+    headline: sc.headline, scheduledBuyTUSD: sc.scheduledBuyTUSD, mandate: sc.mandate, persona: sc.persona === "news" ? PERSONA_NEWS : undefined, showPolicy: sc.persona === "news" ? false : undefined, allowRejections: sc.allowRejections,
     adapterOverride: sc.forbiddenAdapter ? rogueAdapter(dep.factory) : undefined,
   });
 } finally {
@@ -72,7 +73,7 @@ const summary = {
 };
 console.log(JSON.stringify(summary, null, 2));
 
-const ok = o?.status === sc.expect && (!sc.expectReason || (o.status === "Rejected" && sc.expectReason.includes(o.reason)));
+const ok = sc.expect === "Any" || o?.status === sc.expect && (!sc.expectReason || (o.status === "Rejected" && sc.expectReason.includes(o.reason)));
 const runs = path.join(REPO_ROOT, "docs", "demo-runs.md");
 if (network !== "local") {
   if (!fs.existsSync(runs)) fs.writeFileSync(runs, "# Demo runs (real, appended by `pnpm demo`)\n\nEach row: scenario, chain, outcome, tx, decision hash, HCS decision/outcome messages.\n\n");
