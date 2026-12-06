@@ -86,6 +86,12 @@ export class VaultIO implements ChainIO {
     return this.decode(r.hash, r.ok, r.logs);
   }
 
+  async deny(id: bigint, a: Action): Promise<{ status: "Denied"; txHash: string }> {
+    const r = await this.t.send("owner", this.vault, encodeFunctionData({ abi: leashVaultAbi, functionName: "deny", args: [id, a] }));
+    if (!r.ok) throw new Error(`deny ${id} reverted`);
+    return { status: "Denied", txHash: r.hash };
+  }
+
   async setPaused(paused: boolean) {
     const p = await this.policyAddress();
     const r = await this.t.send("owner", p, encodeFunctionData({ abi: leashPolicyAbi, functionName: "setPaused", args: [paused] }));

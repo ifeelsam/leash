@@ -10,7 +10,8 @@
     "build": "tsc -p .",
     "demo": "tsx src/demo.ts",
     "setup:hcs": "tsx src/setup-hcs.ts",
-    "agent": "tsx src/run.ts"
+    "agent": "tsx src/run.ts",
+    "owner": "tsx src/owner.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

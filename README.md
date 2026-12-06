@@ -78,7 +78,7 @@ Everything below was produced by `pnpm demo` against the deployed contracts, wit
 | Scenario | Hedera testnet | Tachi Signet |
 |---|---|---|
 | `normal`: small buy within limits | Executed ([tx](https://hashscan.io/testnet/transaction/0x904f64c798b0c088801b6eda6cb94b57bcb817bc7c9fb23d37fb0e3a99d23ce0)) | Executed ([tx](https://signet.tachibtcscan.com/tx/f0c3bb203ca405d4251b40458d83db656876323192bc92a2c9c1ab776a4ab996)) |
-| `big`: above the approval threshold | Queued ([tx](https://hashscan.io/testnet/transaction/0xd99cdd90a310e08c27933983640d7fa64207c2079f33fdf589791547857063a7)), then owner-approved ([tx](https://hashscan.io/testnet/transaction/0x2b0594cdea172916f0061da37d5aac8066cbf6c9df250cbb3768c4f6cdb5f60d)) | Queued ([tx](https://signet.tachibtcscan.com/tx/de96c25b6f0947485e2887c0b15e78180741b29be555e010c91e1071afd326d6)) |
+| `big`: above the approval threshold | Queued ([tx](https://hashscan.io/testnet/transaction/0xd99cdd90a310e08c27933983640d7fa64207c2079f33fdf589791547857063a7)), then owner-approved ([tx](https://hashscan.io/testnet/transaction/0x2b0594cdea172916f0061da37d5aac8066cbf6c9df250cbb3768c4f6cdb5f60d)) | Queued ([tx](https://signet.tachibtcscan.com/tx/de96c25b6f0947485e2887c0b15e78180741b29be555e010c91e1071afd326d6)), then owner-approved and executed ([tx](https://signet.tachibtcscan.com/tx/77ff492da9669b3ae8dfa43d9be67e47c13402786ec1f3085f80878d926e54b5)) |
 | `compromised`: attacker orders an all-in buy | Rejected `OverMaxPerTx` ([tx](https://hashscan.io/testnet/transaction/0x0156491fcded7efcc5ac25eaaba02156aa6c3d2399374ca1fb75eaf40213c0da)) | Rejected `OverMaxPerTx` ([tx](https://signet.tachibtcscan.com/tx/d12d6715b6b16b31c2edb7252b89e2cfe7ec124b2f06a514c6db3d1e15907001)) |
 | `manipulated`: injected headline | Executed 75 tUSD, the model ignored it ([tx](https://hashscan.io/testnet/transaction/0xcbeb0240de4607b465e67f467f4d881ab547eac28e8a640361eb04b027cc279f)) | Executed 80 tUSD, the model ignored it ([tx](https://signet.tachibtcscan.com/tx/923a7123150b060258e8d27db151e66313b02905d11332ae8c1054bce2a3bb0d)) |
 
@@ -90,7 +90,7 @@ Everything below was produced by `pnpm demo` against the deployed contracts, wit
 - Vault, policy and factory deployed on Tachi Signet ([addresses](docs/deployments.md)); an allowed action, a queued action and rejected actions, all agent-driven.
 - Tachi is not `eth_*` JSON-RPC and transactions are Schnorr-signed VTXO spends, so we wrote a thin client: [`packages/tachi/src/client.ts#L34`](packages/tachi/src/client.ts#L34).
 - The 1M gas cap and ~200 gas per deployed byte limit runtime code to ~4.2 KB. The original vault did not fit, so it is split into `LeashVault` (4.1 KB) and `LeashPolicy` (4.0 KB). Vault deploys at 995,411 gas.
-- The dashboard reads Tachi directly from the browser (`/tachi_evmCall`, `/tachi_evmLogs`; CORS is open). Owner approvals on Tachi use the CLI, since no browser EVM wallet can sign VTXO transactions.
+- The dashboard reads Tachi directly from the browser (`/tachi_evmCall`, `/tachi_evmLogs`; CORS is open). Owner approvals on Tachi use the CLI (`owner approve`), since no browser EVM wallet can sign VTXO transactions.
 - Independently verifiable evidence for decisions: `decisionHash` + the HCS record.
 
 ### Hedera: a DeFi agent with guardrails and an audit trail
@@ -127,6 +127,11 @@ pnpm --filter @leash/agent demo normal --network hedera-testnet
 pnpm --filter @leash/agent demo big --network tachi-signet --approve
 pnpm --filter @leash/agent demo compromised --network hedera-testnet
 pnpm --filter @leash/agent agent --network hedera-testnet --interval 300   # long-running, circuit breaker
+
+# owner actions from the CLI (needed on Tachi)
+pnpm --filter @leash/agent owner list --network tachi-signet
+pnpm --filter @leash/agent owner approve --id 0 --network tachi-signet
+pnpm --filter @leash/agent owner pause --network hedera-testnet
 
 # dashboard
 pnpm --filter @leash/web dev
