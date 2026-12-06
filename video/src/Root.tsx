@@ -41,8 +41,25 @@ const Cover: React.FC = () => (
   </Backdrop>
 );
 
+const Og: React.FC = () => (
+  <Backdrop tint="#2a3550" glow={0.7}>
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+      <div style={{ marginTop: -70 }}><Lockup size={150} /></div>
+      <div style={{ position: "absolute", top: 385, fontFamily: F.serif, fontStyle: "italic", fontSize: 62, color: C.bone, letterSpacing: -1.2 }}>The chain holds the leash.</div>
+      <div style={{ position: "absolute", top: 475, fontFamily: F.sans, fontSize: 26, color: C.dim, textAlign: "center", maxWidth: 900, lineHeight: 1.35 }}>Onchain spending limits for AI agents. Live on Tachi Signet and Hedera.</div>
+      <div style={{ position: "absolute", top: 552, display: "flex", gap: 12 }}>
+        {["Executed", "Queued", "Rejected"].map((t, i) => {
+          const c = [C.ok, C.warn, C.bad][i];
+          return <span key={t} style={{ fontFamily: F.mono, fontSize: 21, color: c, border: `1.5px solid ${c}66`, background: `${c}18`, borderRadius: 999, padding: "7px 20px" }}>{t}</span>;
+        })}
+      </div>
+    </AbsoluteFill>
+  </Backdrop>
+);
+
 export const Root: React.FC = () => (
   <>
+    <Still id="Og" component={() => <Fonts><Og /></Fonts>} width={1200} height={630} />
     <Still id="Logo" component={() => <Fonts><LogoSquare /></Fonts>} width={1024} height={1024} />
     <Still id="Cover" component={() => <Fonts><Cover /></Fonts>} width={1920} height={1080} />
     <Composition id="Launch" component={() => <Fonts><Launch /></Fonts>} durationInFrames={TOTAL} fps={FPS} width={WIDTH} height={HEIGHT} />
