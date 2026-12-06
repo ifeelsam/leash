@@ -50,6 +50,7 @@ let res;
 try {
   res = await runOnce({
     io, dep, agentName, decider, log,
+    onStep: (l) => console.log(`▸ ${l}`),
     getSignals: async () => computeSignals(await fetchCloses()),
     headline: sc.headline, scheduledBuyTUSD: sc.scheduledBuyTUSD, mandate: sc.mandate, persona: sc.persona === "news" ? PERSONA_NEWS : undefined, showPolicy: sc.persona === "news" ? false : undefined, allowRejections: sc.allowRejections,
     adapterOverride: sc.forbiddenAdapter ? rogueAdapter(dep.factory) : undefined,

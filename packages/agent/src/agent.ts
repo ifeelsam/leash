@@ -35,6 +35,8 @@ export type RunOptions = {
   /** false = the model is not told the vault limits (a naive or compromised agent; the vault still enforces them) */
   showPolicy?: boolean;
   now?: () => number;
+  /** progress lines for the terminal (stdout in `pnpm demo`) */
+  onStep?: (line: string) => void;
 };
 
 export type RunResult = {
@@ -88,7 +90,10 @@ export async function runOnce(o: RunOptions): Promise<RunResult> {
   const tokens = [dep.tUSD, dep.tBTC];
   const state = await io.readState(tokens, [dep.miniAMMAdapter, ...(o.adapterOverride ? [o.adapterOverride] : [])]);
   const vaultBalance = await io.tokenBalance(dep.tUSD);
+  const step = o.onStep ?? (() => {});
+  step(`${io.name} · vault ${io.vault.slice(0, 10)}… · remaining today ${fmt(remainingToday(state, dep.tUSD), 6)} tUSD`);
   const signals = await o.getSignals();
+  step(`price ${signals.price} · 24h avg ${signals.ma24h} · vol ${(signals.vol24h * 100).toFixed(2)}% (computed in code)`);
   const prompt = buildPrompt({ persona: o.persona ?? PERSONA_DEFAULT, signals, state, dep, headline: o.headline, vaultBalance, scheduledBuyTUSD: o.scheduledBuyTUSD, mandate: o.mandate, showPolicy: o.showPolicy });
 
   // The model is untrusted: validate, anything invalid becomes a hold.
@@ -97,6 +102,8 @@ export async function runOnce(o: RunOptions): Promise<RunResult> {
   let parsed = parseDecision(raw);
   if (!parsed.valid) { console.error('invalid model output, retrying:', JSON.stringify(raw)?.slice(0, 400)); raw = await o.decider(prompt); parsed = parseDecision(raw); }
   const { decision, valid } = parsed;
+  step(`model → ${decision.action} ${decision.amountIn} ${decision.tokenIn}${valid ? "" : " (invalid output, holding)"}`);
+  step(`"${decision.reasoning.slice(0, 110)}${decision.reasoning.length > 110 ? "…" : ""}"`);
   // HCS messages are capped at 1024 bytes: keep the logged decision compact before it is hashed
   if (valid) {
     decision.reasoning = decision.reasoning.slice(0, 160);
@@ -147,12 +154,15 @@ export async function runOnce(o: RunOptions): Promise<RunResult> {
   Object.assign(result, { held: false, record, hash, action });
 
   // 1) log the decision BEFORE acting
+  step(`decisionHash ${hash.slice(0, 18)}…`);
   result.hcs.decision = (await o.log.decision(hash, record)).ref;
+  step("decision logged to HCS (before acting)");
 
   // 2) pre-check like the contract does
   // the policy does not check balances; a swap larger than the vault's holdings would revert, so skip it here
   const check = amountIn > vaultBalance ? ({ ok: false, reason: "InsufficientBalance" } as const) : precheck(state, actionFields, quote);
   result.precheck = check;
+  step(check.ok ? `pre-check ok${check.needsApproval ? " · above approval threshold" : ""}` : `pre-check says: ${check.reason}${o.allowRejections ? " · sending anyway (demo mode)" : ""}`);
   if (!check.ok && !o.allowRejections) {
     result.skipped = `pre-check: ${check.reason}`;
     result.hcs.outcome = (await o.log.outcome(hash, { status: "Skipped", reason: check.reason, chainId: io.chainId })).ref;
@@ -160,8 +170,10 @@ export async function runOnce(o: RunOptions): Promise<RunResult> {
   }
 
   // 3) propose, 4) log the outcome
+  step("vault.propose(action) …");
   const outcome = await io.propose(action);
   result.outcome = outcome;
+  step(`vault → ${outcome.status}${outcome.status === "Rejected" ? ` (${outcome.reason}) · no funds moved` : ""}`);
   result.hcs.outcome = (
     await o.log.outcome(hash, {
       status: outcome.status,
