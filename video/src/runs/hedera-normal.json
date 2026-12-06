@@ -1,0 +1,82 @@
+{
+ "scenario": "normal",
+ "network": "hedera-testnet",
+ "code": 0,
+ "seconds": 23.478,
+ "events": [
+  {
+   "t": 4.327,
+   "text": "▸ Hedera Testnet · vault 0xE6A8fE8D… · remaining today 985 tUSD"
+  },
+  {
+   "t": 4.821,
+   "text": "▸ price 46707 · 24h avg 44356.46 · vol 1.08% (computed in code)"
+  },
+  {
+   "t": 10.292,
+   "text": "▸ model → buy 70 tUSD"
+  },
+  {
+   "t": 10.292,
+   "text": "▸ \"Price 5.3% above 24h MA, so buy below the 100 base. Vol 1.08% is modest, so only a small trim. 70 tUSD is unde…\""
+  },
+  {
+   "t": 10.789,
+   "text": "▸ decisionHash 0x4dbda602dbd5f845…"
+  },
+  {
+   "t": 12.628,
+   "text": "▸ decision logged to HCS (before acting)"
+  },
+  {
+   "t": 12.628,
+   "text": "▸ pre-check ok"
+  },
+  {
+   "t": 12.628,
+   "text": "▸ vault.propose(action) …"
+  },
+  {
+   "t": 20.774,
+   "text": "▸ vault → Executed"
+  }
+ ],
+ "summary": {
+  "scenario": "normal",
+  "network": "Hedera Testnet",
+  "vault": "0xE6A8fE8DaaC3cDaaE976776FB5b0C1d84210a52E",
+  "decision": {
+   "action": "buy",
+   "tokenIn": "tUSD",
+   "tokenOut": "tBTC",
+   "amountIn": "70",
+   "confidence": 0.7,
+   "reasoning": "Price 5.3% above 24h MA, so buy below the 100 base. Vol 1.08% is modest, so only a small trim. 70 tUSD is under the 500 approval threshold, maxPerTx and the 985",
+   "inputsUsed": {
+    "price": 46707,
+    "ma24h": 44356.46,
+    "deviationPct": 5.3,
+    "vol24h": 0.0108,
+    "baseBuyTUSD": 100,
+    "remainingTodayTUSD": "985"
+   }
+  },
+  "hash": "0x4dbda602dbd5f845ecaa59a9c8dd0642d5c41eaa511bfdcb098d19ef2a0875e5",
+  "precheck": {
+   "ok": true,
+   "needsApproval": false
+  },
+  "outcome": {
+   "status": "Executed",
+   "tx": "https://hashscan.io/testnet/transaction/0xa6fae35811502392fd51bdd79197521d492f134c0b296e4167db2eb09661adce"
+  },
+  "hcs": {
+   "topic": "0.0.11763973",
+   "topicUrl": "https://hashscan.io/testnet/topic/0.0.11763973",
+   "decision": "https://hashscan.io/testnet/transaction/0.0.11753496@1796575391.413902177",
+   "outcome": "https://hashscan.io/testnet/transaction/0.0.11753496@1796575398.733381672",
+   "mirror": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11763973/messages"
+  },
+  "expected": "Executed"
+ }
+}

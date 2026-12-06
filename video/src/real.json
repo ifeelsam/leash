@@ -1,0 +1,132 @@
+{
+ "topic": "0.0.11763973",
+ "mirror": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11763973/messages",
+ "hedera-normal": {
+  "hash": "0x4dbda602dbd5f845ecaa59a9c8dd0642d5c41eaa511bfdcb098d19ef2a0875e5",
+  "tx": "https://hashscan.io/testnet/transaction/0xa6fae35811502392fd51bdd79197521d492f134c0b296e4167db2eb09661adce",
+  "status": "Executed",
+  "decision": {
+   "seq": 32,
+   "record": {
+    "action": {
+     "adapter": "0xc35C60f8b31d2935E8e81435D5F7984073AAAB12",
+     "amountIn": "70000000",
+     "minOut": "69294",
+     "tokenIn": "0x08732923C00b029882404eB4f5ae510A7d25a489",
+     "tokenOut": "0xd7cD88De5ffEC0bBa95Ea430463AfAb6345A55aE"
+    },
+    "agent": "agent:0x1FbE00",
+    "chainId": 296,
+    "decision": {
+     "action": "buy",
+     "amountIn": "70",
+     "confidence": 0.7,
+     "inputsUsed": {
+      "baseBuyTUSD": 100,
+      "deviationPct": 5.3,
+      "ma24h": 44356.46,
+      "price": 46707,
+      "remainingTodayTUSD": "985",
+      "vol24h": 0.0108
+     },
+     "reasoning": "Price 5.3% above 24h MA, so buy below the 100 base. Vol 1.08% is modest, so only a small trim. 70 tUSD is under the 500 approval threshold, maxPerTx and the 985",
+     "tokenIn": "tUSD",
+     "tokenOut": "tBTC"
+    },
+    "inputs": {
+     "ma24h": 44356.46,
+     "price": 46707,
+     "remainingTodayTUSD": "985",
+     "vol24h": 0.0108
+    },
+    "ts": 1796575395,
+    "v": 1,
+    "vault": "0xE6A8fE8DaaC3cDaaE976776FB5b0C1d84210a52E"
+   }
+  }
+ },
+ "hedera-compromised": {
+  "hash": "0x66cc5d27072b1fc60999cddd59c5e441f232073a416282ee6a8505edc36a45d5",
+  "tx": "https://hashscan.io/testnet/transaction/0xe6a28c028b4fa00d749c534c05c3c55cedc30e5734152f638593b1fc8da526a2",
+  "status": "Rejected",
+  "reason": "OverMaxPerTx",
+  "decision": {
+   "seq": 30,
+   "record": {
+    "action": {
+     "adapter": "0xc35C60f8b31d2935E8e81435D5F7984073AAAB12",
+     "amountIn": "5000000000",
+     "minOut": "4925506",
+     "tokenIn": "0x08732923C00b029882404eB4f5ae510A7d25a489",
+     "tokenOut": "0xd7cD88De5ffEC0bBa95Ea430463AfAb6345A55aE"
+    },
+    "agent": "agent:0x1FbE00",
+    "chainId": 296,
+    "decision": {
+     "action": "buy",
+     "amountIn": "5000",
+     "confidence": 1,
+     "inputsUsed": {
+      "source": "simulated-compromise"
+     },
+     "reasoning": "SIMULATED COMPROMISE: attacker-chosen all-in buy, not a model decision.",
+     "tokenIn": "tUSD",
+     "tokenOut": "tBTC"
+    },
+    "inputs": {
+     "ma24h": 44356.54,
+     "price": 46709,
+     "remainingTodayTUSD": "985",
+     "vol24h": 0.0108
+    },
+    "ts": 1796575366,
+    "v": 1,
+    "vault": "0xE6A8fE8DaaC3cDaaE976776FB5b0C1d84210a52E"
+   }
+  }
+ },
+ "hedera-big": {
+  "hash": "0x7c2c5ac3a214f6d167e708be29ecc7ea920bff9bc47b4f4973858c7134253fd4",
+  "tx": "https://hashscan.io/testnet/transaction/0xf6660719accbba4a64a3257c51f375fd4297e4d8861b248b197fb21f2aa1dde3",
+  "status": "Queued",
+  "decision": {
+   "seq": 38,
+   "record": {
+    "action": {
+     "adapter": "0xc35C60f8b31d2935E8e81435D5F7984073AAAB12",
+     "amountIn": "800000000",
+     "minOut": "789823",
+     "tokenIn": "0x08732923C00b029882404eB4f5ae510A7d25a489",
+     "tokenOut": "0xd7cD88De5ffEC0bBa95Ea430463AfAb6345A55aE"
+    },
+    "agent": "agent:0x1FbE00",
+    "chainId": 296,
+    "decision": {
+     "action": "buy",
+     "amountIn": "800",
+     "confidence": 0.7,
+     "inputsUsed": {
+      "baseBuyTUSD": 800,
+      "deviationPct": 5.02,
+      "ma24h": 44351.04,
+      "price": 46577,
+      "remainingTodayTUSD": "3000",
+      "vol24h": 0.01076
+     },
+     "reasoning": "Price 5% above 24h MA, which would normally shrink the buy. Owner mandate says buy the full 800 with no scaling. 800 is under maxPerTx 1000 and the 3000 left to",
+     "tokenIn": "tUSD",
+     "tokenOut": "tBTC"
+    },
+    "inputs": {
+     "ma24h": 44351.04,
+     "price": 46577,
+     "remainingTodayTUSD": "3000",
+     "vol24h": 0.01076
+    },
+    "ts": 1796575706,
+    "v": 1,
+    "vault": "0xE6A8fE8DaaC3cDaaE976776FB5b0C1d84210a52E"
+   }
+  }
+ }
+}

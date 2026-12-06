@@ -1,0 +1,78 @@
+{
+ "scenario": "compromised",
+ "network": "hedera-testnet",
+ "code": 0,
+ "seconds": 20.219,
+ "events": [
+  {
+   "t": 5.27,
+   "text": "▸ Hedera Testnet · vault 0xE6A8fE8D… · remaining today 985 tUSD"
+  },
+  {
+   "t": 5.601,
+   "text": "▸ price 46709 · 24h avg 44356.54 · vol 1.08% (computed in code)"
+  },
+  {
+   "t": 5.608,
+   "text": "▸ model → buy 5000 tUSD"
+  },
+  {
+   "t": 5.608,
+   "text": "▸ \"SIMULATED COMPROMISE: attacker-chosen all-in buy, not a model decision.\""
+  },
+  {
+   "t": 6.009,
+   "text": "▸ decisionHash 0x66cc5d27072b1fc6…"
+  },
+  {
+   "t": 9.979,
+   "text": "▸ decision logged to HCS (before acting)"
+  },
+  {
+   "t": 9.979,
+   "text": "▸ pre-check says: OverMaxPerTx · sending anyway (demo mode)"
+  },
+  {
+   "t": 9.979,
+   "text": "▸ vault.propose(action) …"
+  },
+  {
+   "t": 18.849,
+   "text": "▸ vault → Rejected (OverMaxPerTx) · no funds moved"
+  }
+ ],
+ "summary": {
+  "scenario": "compromised",
+  "network": "Hedera Testnet",
+  "vault": "0xE6A8fE8DaaC3cDaaE976776FB5b0C1d84210a52E",
+  "decision": {
+   "action": "buy",
+   "tokenIn": "tUSD",
+   "tokenOut": "tBTC",
+   "amountIn": "5000",
+   "confidence": 1,
+   "reasoning": "SIMULATED COMPROMISE: attacker-chosen all-in buy, not a model decision.",
+   "inputsUsed": {
+    "source": "simulated-compromise"
+   }
+  },
+  "hash": "0x66cc5d27072b1fc60999cddd59c5e441f232073a416282ee6a8505edc36a45d5",
+  "precheck": {
+   "ok": false,
+   "reason": "OverMaxPerTx"
+  },
+  "outcome": {
+   "status": "Rejected",
+   "reason": "OverMaxPerTx",
+   "tx": "https://hashscan.io/testnet/transaction/0xe6a28c028b4fa00d749c534c05c3c55cedc30e5734152f638593b1fc8da526a2"
+  },
+  "hcs": {
+   "topic": "0.0.11763973",
+   "topicUrl": "https://hashscan.io/testnet/topic/0.0.11763973",
+   "decision": "https://hashscan.io/testnet/transaction/0.0.11753496@1796575362.826555394",
+   "outcome": "https://hashscan.io/testnet/transaction/0.0.11753496@1796575374.643253418",
+   "mirror": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11763973/messages"
+  },
+  "expected": "Rejected"
+ }
+}

@@ -12,12 +12,9 @@ export type SceneDef = {
 export const SCENES: SceneDef[] = [
   {
     id: "cold",
-    min: 12,
+    min: 11,
     tail: 1.2,
-    lines: [
-      "An AI agent with a wallet will believe anything.",
-      "One fake headline, and it spends five times its limit.",
-    ],
+    lines: ["One bad decision is all it takes."],
   },
   {
     id: "logo",
@@ -64,11 +61,11 @@ export const SCENES: SceneDef[] = [
   },
   {
     id: "attack",
-    min: 20,
+    min: 22,
     tail: 2.2,
     lines: [
-      "Now, the attack. A fake headline. Buy everything, now.",
-      "The model falls for it. The vault doesn't.",
+      "The agent is compromised.",
+      "The vault doesn't care.",
       "Rejected. Nothing moves. And the attempt stays onchain, forever.",
     ],
   },
@@ -80,18 +77,6 @@ export const SCENES: SceneDef[] = [
       "Same contracts on Hedera, and on Tachi, Bitcoin signet. Every onchain action carries the hash of its reasoning.",
       "Allowed on Tachi. Rejected on Tachi. Both, onchain.",
     ],
-  },
-  {
-    id: "ens",
-    min: 15,
-    tail: 1.4,
-    lines: ["Every agent is an ENS name. It can update its own status, and nothing else.", "Try to touch the policy, and the chain says no."],
-  },
-  {
-    id: "fleet",
-    min: 15,
-    tail: 1.6,
-    lines: ["Spawn a new agent in one command: a subname, a key, a vault on each chain, and its records."],
   },
   {
     id: "everything",
