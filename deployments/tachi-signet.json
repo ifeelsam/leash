@@ -11,5 +11,6 @@
   "demoVault": "0x027A8ddD0033D9aa97614f5E94CC03C98d30A368",
   "demoPolicy": "0xE3B1DcC183aF4659ffA3484F987a090eB239a2D1",
   "demoOwner": "0x0c034c5c216a55ccba7ab31794c63d3ad1a30904",
-  "demoAgent": "0x1c0f1daaaf3e1056570cd51f53a7e2b43f38a43f"
+  "demoAgent": "0x1c0f1daaaf3e1056570cd51f53a7e2b43f38a43f",
+  "fromBlock": 2097001
 }
