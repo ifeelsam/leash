@@ -6,16 +6,16 @@ import { Brand } from "./Brand";
 import { Reasoning } from "./Reasoning";
 import { COLORS, Card, Pill, Spinner, ago, short } from "./ui";
 import { addrUrl, chainName, fmt, loadActivity, loadPolicy, txUrl, type Activity, type ChainCfg, type PolicyView } from "@/lib/chains";
-import { resolveAgent } from "@/lib/ens";
+import { resolveAgent, type AgentProfile } from "@/lib/ens";
 import { loadHcs } from "@/lib/hcs";
 import { approveAction, connectOwner, denyAction, setPaused } from "@/lib/owner";
 import { hederaTestnet } from "@leash/shared";
 
 const REFRESH = 15_000;
 
-export function AgentView({ name }: { name: string }) {
+export function AgentView({ name, direct }: { name: string; direct?: AgentProfile }) {
   const qc = useQueryClient();
-  const profile = useQuery({ queryKey: ["agent", name], queryFn: () => resolveAgent(name), retry: 0 });
+  const profile = useQuery({ queryKey: ["agent", name], queryFn: () => (direct ? Promise.resolve(direct) : resolveAgent(name)), retry: 0 });
   const chains = profile.data?.chains ?? [];
   const policies = useQueries({ queries: chains.map((c) => ({ queryKey: ["policy", c.chainId, c.vault], queryFn: () => loadPolicy(c), refetchInterval: REFRESH })) });
   const acts = useQueries({ queries: chains.map((c) => ({ queryKey: ["activity", c.chainId, c.vault], queryFn: () => loadActivity(c), refetchInterval: REFRESH })) });
@@ -45,7 +45,7 @@ export function AgentView({ name }: { name: string }) {
     <Shell>
       <div className="rise flex flex-wrap items-center gap-3">
         <h1 className="font-mono text-3xl tracking-tight sm:text-4xl">{p.name}</h1>
-        <Pill color="#3ddc97">✓ resolves on Sepolia</Pill>
+        <Pill color={direct ? "#8c919b" : "#3ddc97"}>{direct ? "direct vault lookup · no ENS" : "✓ resolves on Sepolia"}</Pill>
         <div className="flex-1" />
         {account ? <Pill color={isOwner ? "#3ddc97" : "#8c919b"}>{isOwner ? "owner" : "connected"} {short(account)}</Pill>
           : <button onClick={() => connectOwner().then(setAccount).catch((e) => setErr(e.message))} className="rounded-xl border border-line2 px-4 py-2 text-sm text-dim transition hover:border-bone/50 hover:text-bone">Connect owner wallet</button>}
@@ -121,7 +121,7 @@ export function AgentView({ name }: { name: string }) {
 }
 
 const Shell = ({ children }: { children: React.ReactNode }) => (
-  <main className="mx-auto max-w-[1280px] space-y-5 px-5 py-6 sm:px-8"><header className="flex items-center justify-between pb-2"><Brand /><Link href="/" className="text-sm text-dim hover:text-bone">New lookup</Link></header>{children}<footer className="pb-8 pt-6 text-center font-mono text-xs text-dim2">Everything on this page is read from ENS, the vault contracts, and the agent&apos;s HCS topic.</footer></main>
+  <main className="mx-auto max-w-[1280px] space-y-5 px-5 py-6 sm:px-8"><header className="flex items-center justify-between pb-2"><Brand /><Link href="/" className="text-sm text-dim hover:text-bone">New lookup</Link></header>{children}<footer className="pb-8 pt-6 text-center font-mono text-xs text-dim2">Everything on this page is read live from the vault contracts, the agent&apos;s HCS topic, and its ENS records when present.</footer></main>
 );
 
 const Glyph = ({ kind }: { kind: Activity["kind"] }) => {
