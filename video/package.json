@@ -9,7 +9,8 @@
     "sfx": "bash scripts/sfx.sh",
     "render": "remotion render src/index.ts Launch out/leash-launch.mp4 --codec=h264 --crf=16",
     "still": "remotion still src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "master": "ffmpeg -y -loglevel error -i out/leash-launch.mp4 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -c:a aac -b:a 256k out/leash-launch-final.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",

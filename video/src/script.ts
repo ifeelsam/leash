@@ -12,7 +12,7 @@ export type SceneDef = {
 export const SCENES: SceneDef[] = [
   {
     id: "cold",
-    min: 17,
+    min: 12,
     tail: 1.2,
     lines: [
       "An AI agent with a wallet will believe anything.",
@@ -21,13 +21,13 @@ export const SCENES: SceneDef[] = [
   },
   {
     id: "logo",
-    min: 12,
+    min: 9,
     tail: 1.5,
     lines: ["This is Leash.", "Spending limits for AI agents. Enforced by the chain, not the model."],
   },
   {
     id: "how",
-    min: 32,
+    min: 20,
     tail: 1.2,
     lines: [
       "The owner sets the rules once. A vault holds the funds. The agent can only propose.",
@@ -36,14 +36,20 @@ export const SCENES: SceneDef[] = [
     ],
   },
   {
+    id: "proof",
+    min: 15,
+    tail: 1.5,
+    lines: ["Every rejection reason has its own test. The daily cap is fuzzed. All green."],
+  },
+  {
     id: "outcomes",
-    min: 22,
+    min: 14,
     tail: 1.5,
     lines: ["Every proposal ends one of three ways. Executed. Queued for the owner. Or rejected, onchain, with the reason."],
   },
   {
     id: "agent",
-    min: 28,
+    min: 17,
     tail: 1.2,
     lines: [
       "The agent reads live prices, computes signals in code, then asks the model to decide.",
@@ -52,13 +58,13 @@ export const SCENES: SceneDef[] = [
   },
   {
     id: "demo",
-    min: 26,
-    tail: 1.2,
-    lines: ["A normal buy goes straight through.", "A large buy waits for the owner's approval."],
+    min: 16,
+    tail: 2.2,
+    lines: ["A normal buy goes straight through.", "A large buy waits for the owner's approval.", "The owner reviews it, and approves."],
   },
   {
     id: "attack",
-    min: 36,
+    min: 20,
     tail: 2.2,
     lines: [
       "Now, the attack. A fake headline. Buy everything, now.",
@@ -68,19 +74,34 @@ export const SCENES: SceneDef[] = [
   },
   {
     id: "chains",
-    min: 22,
-    tail: 1.2,
-    lines: ["Same contracts on Hedera, and on Tachi, Bitcoin signet. Every onchain action carries the hash of its reasoning."],
+    min: 16,
+    tail: 1.6,
+    lines: [
+      "Same contracts on Hedera, and on Tachi, Bitcoin signet. Every onchain action carries the hash of its reasoning.",
+      "Allowed on Tachi. Rejected on Tachi. Both, onchain.",
+    ],
   },
   {
     id: "ens",
-    min: 20,
-    tail: 1.2,
-    lines: ["Every agent is an ENS name. It can update its own status, and nothing else."],
+    min: 15,
+    tail: 1.4,
+    lines: ["Every agent is an ENS name. It can update its own status, and nothing else.", "Try to touch the policy, and the chain says no."],
+  },
+  {
+    id: "fleet",
+    min: 15,
+    tail: 1.6,
+    lines: ["Spawn a new agent in one command: a subname, a key, a vault on each chain, and its records."],
+  },
+  {
+    id: "everything",
+    min: 15,
+    tail: 1.6,
+    lines: ["Everything the agent does is bounded, logged, and verifiable."],
   },
   {
     id: "close",
-    min: 11,
+    min: 9,
     tail: 2.5,
     lines: ["Leash. Let your agent run. Not away."],
   },

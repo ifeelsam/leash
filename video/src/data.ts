@@ -20,6 +20,14 @@ export const REAL = {
   },
   limits: { maxPerTx: "1,000", dailyCap: "2,000", approvalThreshold: "500", slippageBps: 100 },
   tests: 33,
+  testNames: [
+    "test_swap_constantProductWithFee","test_swap_reverseDirection","test_swap_revertsOnSlippage","test_revertsOnBadToken","test_adapter_quoteMatchesAndWrongPairReverts",
+    "test_reject_paused","test_reject_adapterNotAllowed","test_reject_tokenNotAllowed","test_reject_sameToken","test_reject_zeroAmount","test_reject_overMaxPerTx","test_reject_overDailyCap","test_reject_cooldown","test_reject_slippage","test_rejectionOrder_pausedBeatsEverything",
+    "test_executed_updatesSpendAndBalances","test_queued_reservesBudget_approveExecutes","test_queued_denyReleasesBudget","test_approve_failsAfterTtl","test_approve_rechecksPolicy","test_dailyCap_resetsNextUtcDay",
+    "test_accessControl","test_policyReserveAndReleaseOnlyVault","test_approveOrDenyWithWrongActionReverts","test_ownerAdmin_withdrawAndSetAgent","test_slippageBoundCapped","test_cannotReinitialize","test_lensPolicySummary",
+    "test_scenario_fullLifecycle","test_adapterCannotPullMoreThanAmountIn","test_adapterLyingAboutOutputIsCaught","testFuzz_dailySpendNeverExceedsCap","test_createVault_emitsAndInitializes",
+  ],
+  sizes: { vault: 4149, policy: 3960, deployGas: 995411, gasCap: 1000000 },
   reasons: ["Paused", "AdapterNotAllowed", "TokenNotAllowed", "ZeroAmount", "OverMaxPerTx", "OverDailyCap", "Cooldown", "Slippage"],
   coinTypes: { hedera: 2147483944, tachi: 3561179209 },
 } as const;

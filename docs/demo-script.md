@@ -1,4 +1,4 @@
-# Demo video script (target 4:00, limit 5:00)
+# Demo video script (current cut 3:13, limit 5:00; scenes: cold, logo, how, proof, outcomes, agent, demo, attack, chains, ens, fleet, everything, close)
 
 Source of truth is `video/src/script.ts`; scene timings come from the generated audio.
 

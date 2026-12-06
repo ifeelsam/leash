@@ -19,7 +19,8 @@ export const Ens: React.FC<{ t: SceneT }> = ({ t }) => {
   const f = useCurrentFrame();
   const b = t.beats[0];
   const L = b.end - b.start;
-  const okAt = b.end + 20, badAt = okAt + 70;
+  const b1 = t.beats[1];
+  const okAt = b.start + L * 0.62, badAt = b1.start + 30;
   const statusHot = ramp(f, okAt + 26, 20) * (1 - ramp(f, okAt + 70, 40));
   return (
     <SceneFrame t={t} tint="#27314b" glow={0.5}>
