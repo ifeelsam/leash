@@ -12,3 +12,8 @@ contracts/broadcast/
 deployments/local*.json
 graphify-out/
 .tachi-*.json
+
+# video
+video/node_modules/
+video/out/
+video/public/vo/
