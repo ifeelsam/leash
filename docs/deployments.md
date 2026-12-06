@@ -18,3 +18,26 @@ Manual agent propose, **Executed** (100 tUSD -> 99,690 tBTC-sats):
 https://hashscan.io/testnet/transaction/0x44eb22747d8a438d71c5958ad9a770f68729d4e6830db5055489e772f106cedf
 
 Quirks: `forge script --legacy --slow` works via Hashio. Forge estimates 1810 gwei gas price; full deploy plus seed cost about 8 HBAR.
+
+## Tachi signet (chain 1413695561), 2026-12-06
+Addresses: `deployments/tachi-signet.json`. Explorer: https://signet.tachibtcscan.com
+
+| Contract | Address |
+|---|---|
+| tUSD | 0xa365222d2a00cb67c33d55a94d75fe02846b9f04 |
+| tBTC | 0x0eed07a21dd19d26e8214a74bd2e85bf8e340376 |
+| MiniAMM | 0x11e0387cbf060bfa752192992f0f20cce400a0a7 |
+| MiniAMMAdapter | 0xf2faa38eb6a42d5a65664ae2a55d4345ecb1dcdc |
+| LeashVault impl | 0x271784d70b46c0e1d652789877f4a5aef4ec35e3 |
+| LeashPolicy impl | 0x409812fe7e7860bf421c1480ea775a999c9503b5 |
+| LeashFactory | 0x1dd4fd682501343bc06a2772d80977f1a9431ff7 |
+| Demo vault | 0x027A8ddD0033D9aa97614f5E94CC03C98d30A368 |
+| Demo policy | 0xE3B1DcC183aF4659ffA3484F987a090eB239a2D1 |
+
+Owner 0x0c034c5c216a55ccba7ab31794c63d3ad1a30904, agent 0x1c0f1daaaf3e1056570cd51f53a7e2b43f38a43f.
+
+- Allowed (**Executed**, 100 tUSD -> 99,690 tBTC-sats): https://signet.tachibtcscan.com/tx/e97af5138976646b0291c3f1008f13df0f1a175ca41e995ba37288aba7adca9f
+- Rejected (**OverMaxPerTx**, 5,000 tUSD asked, limit 1,000): https://signet.tachibtcscan.com/tx/38d099477e66f99fc3b61696a1ff14c0c92e8728c0933bb3ae50a8375a237236
+
+Quirks: gas costs ~1 sat per 1,000 gas. Deploy cost: ERC-20 ~476k gas, vault impl 995k. Simulate with `evmCall`, then set the gas limit to 2x the estimate: 1.2x ran out of gas in the nested calls (264 sats lost). Unused gas is refunded. A successful tx can hold a rejection (evm status 1 + `ActionRejected` event).
+Funding: L1 signet sats -> `createVault` + `depositToVault` + ledger DEPOSIT tx -> VTXO (`pnpm --filter @leash/tachi fund <role> <sats>`).

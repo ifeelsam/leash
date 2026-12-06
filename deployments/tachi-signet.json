@@ -1,0 +1,15 @@
+{
+  "chainId": 1413695561,
+  "tUSD": "0xa365222d2a00cb67c33d55a94d75fe02846b9f04",
+  "tBTC": "0x0eed07a21dd19d26e8214a74bd2e85bf8e340376",
+  "miniAMM": "0x11e0387cbf060bfa752192992f0f20cce400a0a7",
+  "miniAMMAdapter": "0xf2faa38eb6a42d5a65664ae2a55d4345ecb1dcdc",
+  "vaultImpl": "0x271784d70b46c0e1d652789877f4a5aef4ec35e3",
+  "policyImpl": "0x409812fe7e7860bf421c1480ea775a999c9503b5",
+  "factory": "0x1dd4fd682501343bc06a2772d80977f1a9431ff7",
+  "seeded": true,
+  "demoVault": "0x027A8ddD0033D9aa97614f5E94CC03C98d30A368",
+  "demoPolicy": "0xE3B1DcC183aF4659ffA3484F987a090eB239a2D1",
+  "demoOwner": "0x0c034c5c216a55ccba7ab31794c63d3ad1a30904",
+  "demoAgent": "0x1c0f1daaaf3e1056570cd51f53a7e2b43f38a43f"
+}

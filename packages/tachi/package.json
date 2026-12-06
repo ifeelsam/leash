@@ -7,7 +7,9 @@
     "typecheck": "tsc -p .",
     "test": "vitest run --passWithNoTests",
     "build": "tsc -p .",
-    "fund": "tsx src/fund.ts"
+    "fund": "tsx src/fund.ts",
+    "deploy:tachi": "tsx src/deploy.ts",
+    "probe": "tsx src/probe.ts"
   },
   "dependencies": {
     "@tachibtc/tachi-sdk-ts": "^0.3.0",

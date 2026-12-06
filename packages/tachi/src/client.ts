@@ -45,7 +45,7 @@ async function submit(role: Role, gasLimit: bigint, build: Build) {
   throw new Error(`no receipt for ${hash}`);
 }
 
-const limitFrom = (gasUsed: number) => BigInt(Math.min(1_000_000, Math.ceil(gasUsed * 1.2)));
+const limitFrom = (gasUsed: number) => BigInt(Math.min(1_000_000, Math.ceil(gasUsed * 2)));
 
 export async function deploy(role: Role, initCode: `0x${string}`) {
   const { address } = tachiAccount(role);
