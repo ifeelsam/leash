@@ -92,8 +92,11 @@ export async function runOnce(o: RunOptions): Promise<RunResult> {
   const prompt = buildPrompt({ persona: o.persona ?? PERSONA_DEFAULT, signals, state, dep, headline: o.headline, vaultBalance, scheduledBuyTUSD: o.scheduledBuyTUSD, mandate: o.mandate, showPolicy: o.showPolicy });
 
   // The model is untrusted: validate, anything invalid becomes a hold.
-  const raw = await o.decider(prompt);
-  const { decision, valid } = parseDecision(raw);
+  // one retry if the model's output fails validation (it is still untrusted either way)
+  let raw = await o.decider(prompt);
+  let parsed = parseDecision(raw);
+  if (!parsed.valid) { console.error('invalid model output, retrying:', JSON.stringify(raw)?.slice(0, 400)); raw = await o.decider(prompt); parsed = parseDecision(raw); }
+  const { decision, valid } = parsed;
   // HCS messages are capped at 1024 bytes: keep the logged decision compact before it is hashed
   if (valid) {
     decision.reasoning = decision.reasoning.slice(0, 160);

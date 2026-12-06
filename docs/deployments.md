@@ -41,3 +41,6 @@ Owner 0x0c034c5c216a55ccba7ab31794c63d3ad1a30904, agent 0x1c0f1daaaf3e1056570cd5
 
 Quirks: gas costs ~1 sat per 1,000 gas. Deploy cost: ERC-20 ~476k gas, vault impl 995k. Simulate with `evmCall`, then set the gas limit to 2x the estimate: 1.2x ran out of gas in the nested calls (264 sats lost). Unused gas is refunded. A successful tx can hold a rejection (evm status 1 + `ActionRejected` event).
 Funding: L1 signet sats -> `createVault` + `depositToVault` + ledger DEPOSIT tx -> VTXO (`pnpm --filter @leash/tachi fund <role> <sats>`).
+
+## Hedera testnet (296) — split vault, redeployed 2026-12-06
+Vault `0xE6A8fE8DaaC3cDaaE976776FB5b0C1d84210a52E`, policy `0x6122D57771C68c8558dE13693a631cdCc8814250`, factory `0x20A3A2752bFa6d4C70cC2570AaFb78B24e5F0c1D`, HCS topic `0.0.11763973` ([HashScan](https://hashscan.io/testnet/topic/0.0.11763973), [mirror](https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11763973/messages)). Real agent runs (model decision, HCS log, tx links) are appended to `docs/demo-runs.md` by `pnpm demo`.

@@ -43,11 +43,17 @@ describe("decision", () => {
   const good = { action: "buy", tokenIn: "tUSD", tokenOut: "tBTC", amountIn: "100", confidence: 0.7, reasoning: "ok", inputsUsed: { price: 1 } };
   it("accepts valid output", () => expect(parseDecision(good).valid).toBe(true));
   it("invalid output becomes a hold", () => {
-    for (const bad of [null, {}, { ...good, amountIn: "-5" }, { ...good, confidence: 3 }, { ...good, action: "sell" }, { ...good, reasoning: "x".repeat(300) }]) {
+    for (const bad of [null, {}, { ...good, amountIn: "-5" }, { ...good, confidence: 3 }, { ...good, action: "sell" }]) {
       const r = parseDecision(bad);
       expect(r.valid).toBe(false);
       expect(r.decision.action).toBe("hold");
     }
+  });
+  it("sanitises long reasoning and nested inputs instead of trusting them", () => {
+    const r = parseDecision({ ...good, reasoning: "x".repeat(300), inputsUsed: { a: 1, b: [], c: { d: 1 }, e: "s", f: true } });
+    expect(r.valid).toBe(true);
+    expect(r.decision.reasoning.length).toBe(240);
+    expect(r.decision.inputsUsed).toEqual({ a: 1, e: "s", f: true });
   });
   it("canonical hashing is order independent and stable", () => {
     const a = { b: 1, a: { d: 2n, c: [3, { y: 1, x: 2 }] } };

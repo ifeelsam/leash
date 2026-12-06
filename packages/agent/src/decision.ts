@@ -8,8 +8,9 @@ export const Decision = z.object({
   /** decimal amount of tokenIn, e.g. "100" or "12.5" */
   amountIn: z.string().regex(/^\d{1,18}(\.\d{1,8})?$/),
   confidence: z.number().min(0).max(1),
-  reasoning: z.string().min(1).max(240),
-  inputsUsed: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])),
+  reasoning: z.string().min(1).transform((r) => r.slice(0, 240)),
+  // keep only primitive values; nested structures the model may add are dropped, not trusted
+  inputsUsed: z.record(z.string(), z.unknown()).transform((o) => Object.fromEntries(Object.entries(o).filter(([, v]) => ["number", "string", "boolean"].includes(typeof v))) as Record<string, number | string | boolean>),
 });
 export type Decision = z.infer<typeof Decision>;
 
