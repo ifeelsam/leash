@@ -2,7 +2,8 @@
 // skip doomed proposals, and a property test pins the two together.
 import type { Action, PolicyState, ReasonName } from "./types";
 
-export type Check = { ok: true; needsApproval: boolean } | { ok: false; reason: ReasonName };
+/** InsufficientBalance is the agent's own check: the policy contract does not look at balances. */
+export type Check = { ok: true; needsApproval: boolean } | { ok: false; reason: ReasonName | "InsufficientBalance" };
 
 export function precheck(s: PolicyState, a: Pick<Action, "adapter" | "tokenIn" | "tokenOut" | "amountIn" | "minOut">, quote: bigint | null): Check {
   const tin = a.tokenIn.toLowerCase(), tout = a.tokenOut.toLowerCase();

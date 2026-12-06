@@ -21,5 +21,9 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0"
+  },
+  "exports": {
+    "./client": "./src/client.ts",
+    "./env": "./src/env.ts"
   }
 }
