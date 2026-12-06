@@ -17,3 +17,6 @@ The agent's decisions come from a real LLM; no key, no `pnpm demo`. Add `ANTHROP
 
 ## Open: Tachi sats are tight
 Deployer 4,157 and agent 8,958 sats. Each agent proposal costs 50-250 sats.
+
+## Lesson: Seed.s.sol addresses on `--resume`
+After a partially failed `forge script --resume`, the vault/policy addresses written to `deployments/*.json` came from the simulation and were wrong (the clone address depends on factory state at broadcast). The 10k tUSD went to a codeless address. Fixed by reading `VaultCreated` from the createVault receipt and re-minting. When re-deploying, do not use `--resume` for Seed; verify `demoVault` has code (`cast code`) before funding.

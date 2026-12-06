@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #07080a;
+  --ink2: #0c0e11;
+  --panel: #12151a;
+  --panel2: #171b21;
+  --line: rgba(255, 255, 255, 0.08);
+  --line2: rgba(255, 255, 255, 0.14);
+  --bone: #f2eee5;
+  --dim: #8c919b;
+  --dim2: #5b606a;
+  --ok: #3ddc97;
+  --warn: #ffb224;
+  --bad: #ff5252;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel2);
+  --color-bone: var(--bone);
+  --color-dim: var(--dim);
+  --color-dim2: var(--dim2);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
+}
+
+html { background: var(--ink); color-scheme: dark; }
+body {
+  background: radial-gradient(1100px 600px at 50% -10%, #1e2a44aa, transparent 70%), var(--ink);
+  color: var(--bone);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+::selection { background: #f2eee533; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }

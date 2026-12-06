@@ -1,4 +1,3 @@
-import { keccak256, toBytes } from "viem";
 import { z } from "zod";
 
 /** What the LLM must return. Everything is validated; anything else becomes a hold. */
@@ -22,17 +21,7 @@ export function parseDecision(raw: unknown): { decision: Decision; valid: boolea
   return r.success ? { decision: r.data, valid: true } : { decision: HOLD("invalid model output, holding"), valid: false };
 }
 
-/** Canonical JSON: sorted keys at every depth, no whitespace, bigint → decimal string. Same input → same bytes. */
-export function canonicalJson(v: unknown): string {
-  const norm = (x: unknown): unknown =>
-    typeof x === "bigint" ? x.toString()
-    : Array.isArray(x) ? x.map(norm)
-    : x && typeof x === "object" ? Object.fromEntries(Object.entries(x as object).filter(([, y]) => y !== undefined).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, y]) => [k, norm(y)]))
-    : x;
-  return JSON.stringify(norm(v));
-}
-
-export const hashRecord = (record: unknown): `0x${string}` => keccak256(toBytes(canonicalJson(record)));
+export { canonicalJson, hashRecord } from "@leash/shared";
 
 /** The record that gets hashed and logged to HCS before the transaction. The hash goes onchain as Action.decisionHash. */
 export type DecisionRecord = {
