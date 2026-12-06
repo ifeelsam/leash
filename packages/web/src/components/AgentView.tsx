@@ -7,7 +7,7 @@ import { Reasoning } from "./Reasoning";
 import { COLORS, Card, Pill, Spinner, ago, short } from "./ui";
 import { addrUrl, chainName, fmt, loadActivity, loadPolicy, txUrl, type Activity, type ChainCfg, type PolicyView } from "@/lib/chains";
 import { resolveAgent, type AgentProfile } from "@/lib/ens";
-import { loadHcs } from "@/lib/hcs";
+import { loadHcs, verifyHash } from "@/lib/hcs";
 import { approveAction, connectOwner, denyAction, setPaused } from "@/lib/owner";
 import { hederaTestnet } from "@leash/shared";
 
@@ -109,13 +109,36 @@ export function AgentView({ name, direct }: { name: string; direct?: AgentProfil
                       ) : <span className="text-sm text-dim">Only the vault owner can approve or deny. Connect the owner wallet.</span>}
                     </div>
                   )}
-                  {pending && a.chainId !== hederaTestnet.id && <div className="border-t border-line px-4 py-3 text-sm text-dim">Tachi transactions spend VTXOs and use Schnorr signatures, so the owner approves from the Tachi wallet or CLI, not a browser EVM wallet.</div>}
+                  {pending && a.chainId !== hederaTestnet.id && <div className="border-t border-line px-4 py-3 text-sm text-dim">Tachi transactions spend VTXOs and use Schnorr signatures, so the owner approves from the CLI: pnpm --filter @leash/agent owner approve --network tachi-signet --id {String(a.id)}</div>}
                 </li>
               );
             })}
           </ul>
         </Card>
       </div>
+      {p.hcsTopic && (
+        <Card title="Decision log · Hedera Consensus Service" right={<a className="font-mono text-xs text-dim underline underline-offset-4 hover:text-bone" href={`https://hashscan.io/testnet/topic/${p.hcsTopic}`} target="_blank" rel="noreferrer">topic {p.hcsTopic} ↗</a>}>
+          <p className="mb-4 text-sm text-dim">Every decision the agent made, including the ones where it held or skipped and no transaction was sent. Each record is hashed and checked against its own logged hash.</p>
+          {hcs.isLoading && <Spinner />}
+          <ul className="divide-y divide-line">
+            {[...(hcs.data?.values() ?? [])].filter((e) => e.decision).sort((a, b) => b.decision!.seq - a.decision!.seq).slice(0, 12).map((e) => {
+              const d = e.decision!.record.decision;
+              const ok = verifyHash(e.decision!.record, e.decision!.hash);
+              const status = e.outcome?.body.status ?? "pending";
+              return (
+                <li key={e.decision!.hash} className="flex flex-wrap items-start gap-x-6 gap-y-1 py-3">
+                  <div className="w-24 shrink-0 font-mono text-xs text-dim2">#{e.decision!.seq} · {chainName(e.decision!.record.chainId)}</div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[15px]"><span className="font-medium">{d.action === "buy" ? `Buy ${d.amountIn} ${d.tokenIn}` : "Hold"}</span> <span className="text-dim">· confidence {d.confidence}</span></div>
+                    <div className="mt-0.5 text-sm text-dim">{d.reasoning}</div>
+                  </div>
+                  <div className="flex items-center gap-2"><Pill color={ok ? "#3ddc97" : "#ff5252"}>{ok ? "✓ hash" : "✕ hash"}</Pill><Pill>{status}{e.outcome?.body.reason ? ` · ${e.outcome.body.reason}` : ""}</Pill></div>
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
+      )}
     </Shell>
   );
 }
