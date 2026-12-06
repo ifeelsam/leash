@@ -9,5 +9,14 @@
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc -p ."
   },
-  "dependencies": { "viem": "^2.21.0" }
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./env": "./src/env.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
 }
