@@ -5,7 +5,7 @@ import {Script, console} from "forge-std/Script.sol";
 import {TestToken} from "../src/mocks/TestToken.sol";
 import {MiniAMM} from "../src/mocks/MiniAMM.sol";
 import {LeashFactory} from "../src/LeashFactory.sol";
-import {LeashVault} from "../src/LeashVault.sol";
+import {Limits} from "../src/LeashTypes.sol";
 
 /// @notice Seeds pool liquidity (1 tBTC = 100,000 tUSD), creates a funded demo vault, adds it to the deployments json.
 /// Env: DEPLOYER_PRIVATE_KEY, AGENT_PRIVATE_KEY, LEASH_NETWORK
@@ -30,11 +30,12 @@ contract Seed is Script {
         usd.approve(address(amm), type(uint256).max);
         btc.approve(address(amm), type(uint256).max);
         amm.addLiquidity(1_000_000e6, 10e8);
-        address vault = _createVault(factory, owner, agent, address(usd), address(btc), adapter);
+        (address vault, address policy) = _createVault(factory, owner, agent, address(usd), address(btc), adapter);
         usd.transfer(vault, 10_000e6);
         vm.stopBroadcast();
 
         vm.serializeAddress("s", "demoVault", vault);
+        vm.serializeAddress("s", "demoPolicy", policy);
         vm.serializeAddress("s", "demoOwner", owner);
         vm.serializeAddress("s", "demoAgent", agent);
         vm.serializeUint("s", "chainId", block.chainid);
@@ -42,21 +43,24 @@ contract Seed is Script {
         vm.serializeAddress("s", "tBTC", address(btc));
         vm.serializeAddress("s", "miniAMM", address(amm));
         vm.serializeAddress("s", "miniAMMAdapter", adapter);
+        vm.serializeAddress("s", "vaultImpl", vm.parseJsonAddress(json, ".vaultImpl"));
+        vm.serializeAddress("s", "policyImpl", vm.parseJsonAddress(json, ".policyImpl"));
+        vm.serializeAddress("s", "lens", vm.parseJsonAddress(json, ".lens"));
         vm.writeJson(vm.serializeAddress("s", "factory", address(factory)), path);
         console.log("demo vault", vault);
     }
 
     function _createVault(LeashFactory factory, address owner, address agent, address usd, address btc, address adapter)
         internal
-        returns (address)
+        returns (address, address)
     {
         address[] memory tokens = new address[](2);
         tokens[0] = usd;
         tokens[1] = btc;
-        LeashVault.Limits[] memory limits = new LeashVault.Limits[](2);
+        Limits[] memory limits = new Limits[](2);
         // tUSD: max 1,000 per tx, 2,000/day, approval above 500. tBTC is receive-only (never spent by the demo).
-        limits[0] = LeashVault.Limits(1_000e6, 2_000e6, 500e6, true);
-        limits[1] = LeashVault.Limits(1e8, 1e8, 1e8, true);
+        limits[0] = Limits(1_000e6, 2_000e6, 500e6, true);
+        limits[1] = Limits(1e8, 1e8, 1e8, true);
         address[] memory adapters = new address[](1);
         adapters[0] = adapter;
         return factory.createVault(owner, agent, tokens, limits, adapters, 100, 0, 1 days);
